@@ -3,6 +3,126 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.0
+
+**Comparing**
+
+- A comparison is drawn over its base's architecture, in place: choosing another comparison keeps the base drawn while
+  Rider analyses, keeps your view, and never reloads the page.
+- The change stands out: changed types are filled in their status colour, changed lines are drawn bolder, and a box
+  holding a change is drawn solid. A box keeps its cover until you zoom into it or click it.
+- Every changed line inside the boxes you open is drawn; a changed line leaving a closed box is carried by that box's
+  line.
+- The page opens on the change, at the zoom where the changed types' names can be read, rather than always on the
+  whole graph.
+
+**Boxes**
+
+- Every type has its place at every zoom, clustered in its namespace's box. A box is sized by how many types it holds,
+  so no box overwhelms the view and none shrinks to a dot.
+- Only the boxes in view are laid out and drawn. A box's contents are laid out the first time it opens and kept, so
+  opening it again is instant. Large solutions open on their top level in about a second.
+- A box fades in and out over half a second as it opens and closes.
+- Hovering a box emphasises it. A click selects a box, a double-click zooms to it.
+- Namespaces are drawn inside their parent namespace or side by side (**Nesting**). A nested box is named by the last
+  part of its namespace; the full name is in its tip.
+- A namespace holding a single type, and the only root namespace, draw no box; the same holds for projects. Each can be
+  turned back on under Settings, Structure.
+- Projects are shown by default. A project box is filled in the theme's metadata colour, so it reads apart from the
+  grey namespace boxes. A project box holds the namespace boxes of its types.
+- Box names are drawn inside the bottom of their box, in the text colour, with no plate. A name keeps its size on
+  screen at every zoom and hides once it is too small to read.
+- Boxes and type outlines share one corner radius.
+- Collapsing a namespace closes its cover and moves no type.
+
+**Lines**
+
+- Every line runs in its own lane from end to end; lines into one type may join after their last bend.
+- Between two boxes there is one line per status, and lines of different statuses are never merged.
+- **Bundling** joins the changed and selected lines between two boxes on one lane, or splits them onto lanes of
+  their own, the default.
+- A line leaves its type or box where its route runs, so fewer lines bend or cross where they leave a box; where no
+  route avoids a crossing, a line crosses rather than go a long way round.
+- Lines end in filled shapes: added a triangle, removed a square, modified a diamond, unchanged a triangle in its own
+  colour. A box line carried on by a deeper line inside the opened box has no head of its own.
+- Every line, type outline and arrowhead runs over a casing in the page colour, so it reads over a box; where two lines
+  cross, the upper one's casing cuts the lower. Lines run beneath types and box borders.
+- Line bends are rounded like box corners.
+- Every type and box keeps a padding no line enters, so arrowheads never overlap an outline.
+- **Routing** routes lines over a grid or over a visibility graph.
+- The layout no longer depends on the window: resizing it rearranges nothing.
+
+**Colours**
+
+- **Colours** chooses between **IDE theme**, Rider's own colours as they are, and **GitDiffGraph**, the plugin's
+  palette. A theme lacking a colour is named, and only GitDiffGraph is offered.
+- An added line and an added type share one colour, as do removed and modified ones; the legend uses the same.
+- A changed type has no border of its own; only a selection outlines it, in the text colour.
+- Every type name is drawn in the text colour on a halo of the page colour, readable on any fill.
+- What a selection or a search sets aside is drawn in one receded colour, never faded.
+- A staged type or dependency carries a filled badge, a partly staged one an outlined badge; its colour stays its
+  status colour. The 2026.2.0 opacities are gone.
+
+**Settings**
+
+- The settings are three tabs: Data (what is shown), Structure (how it is grouped and laid out) and Display (how it
+  looks), one setting per row with its explanation in a tip.
+- One **Statuses** checklist decides which types and which lines are drawn.
+- New: **Text size**, **Type size** and **Line width**; **Direction** (Top to bottom or Left to right); **Place types
+  by** (Only the shown types, the default, or All types); **Start collapsed**; **Emphasis**; **Type differentiators**;
+  and filters for **Outside namespaces** and **Change counts**.
+- Settings, Structure, **Unrelated to the change** is gone: every type a comparison draws is related to it.
+
+**View**
+
+- A minimap shows the whole graph with the part in view framed; press or drag it to move the view.
+- Searching a type's full name opens the boxes on its path.
+- Changing a setting or resizing the window keeps your zoom and the type you were looking at in place.
+- All text uses Rider's UI font sizes.
+
+**Graph**
+
+- Drag over the background to draw a rectangle: every type and box wholly inside it is picked, and the legend counts
+  what is picked. A click on the background clears the pick.
+- Picked types and boxes are highlighted together: each keeps the selection's border, and the chains of every picked
+  type, and of every type in a picked box, stay lit.
+- The legend has its own minimize button; minimized, it keeps only its head, and the choice is remembered.
+- The legend names lines by their status alone.
+- Selecting a type, a dependency or files in the Commit view, or opening or closing the side pane, leaves the view
+  where it is; it zoomed to the selection. **Fit** still fits the whole graph.
+
+**Agents' notes**
+
+- An agent opens the GitDiffGraph window through the MCP tool `gitdiffgraph_open_window`; while the window is closed,
+  the other tools point to it. Nothing is analysed while the window is closed.
+- An agent moving the view to a type inside a closed box opens the boxes on its path.
+- The notes panel is shown or hidden by the Notes button in the header and widened by dragging its edge. Each note is
+  headed by what it is pinned on and opens to its text, as a pull request's review thread. Click a badge to open its
+  notes, or open a note to move the view to it.
+- As a pull request comment, a note turns outdated only when the code it is pinned on changes or leaves the graph; a
+  change elsewhere, or code that only moved, keeps it current. An outdated note is listed greyed, marked Outdated,
+  without a badge. Notes were marked stale whenever an analysis drew a different graph.
+
+**Speed and memory**
+
+- The layout runs in the plugin's own compiled engine instead of ELK.
+- Each revision is analysed in a process of its own, and a comparison analyses its base once: peak memory on a large
+  solution falls from 6.9 GB to 3.0 GB.
+- A redraw sends and draws only what the view shows, and zooming no longer stutters.
+
+**Fixes**
+
+- Show Git diff on uncommitted changes opens on the first page with changed lines. A new file Rider staged while
+  still empty opened on its empty staged page; that page stays one arrow back.
+- The Marketplace lists the plugin for Rider only; it was listed for every IntelliJ-based IDE.
+- A change that only adds files to a project marks only the new types as added; every type of that project was marked
+  added.
+- A diff holding the text "diff --git", a file turned into a symlink, or an external diff tool in the git config no
+  longer fails the analysis.
+- A colour scheme missing a file-status colour is named; changed lines were drawn like unchanged ones.
+- The top bar wraps onto a second line instead of making the page scroll sideways.
+- The panel writes what it does, and why a comparison could not be shown, to Rider's log.
+
 ## 2026.2.0
 
 **Agents explain the change**
