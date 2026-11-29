@@ -5,6 +5,20 @@ description: "What changed in each release of GitDiffGraph for Rider."
 
 ## 2026.3.0
 
+**The architecture of a revision**
+
+- The header's **Architecture** button draws every type and dependency of one revision, chosen in its revision
+  picker, the last commit by default; **Diff** returns to the comparison. Each keeps its own settings.
+- Each project and namespace is drawn closed, one mark with its name, and opens as you zoom in: a box opens once it
+  fills the share of the view set under Settings, Display, Sensitivities, **Open a box when it fills**. The **Level**
+  slider shows how deep the boxes are open, and dragging it opens more.
+- **Colour by** colours the boxes and types by the project's architectural layer (the default), by project, or not at
+  all. A project no other project depends on reads "top" after its name.
+- With the GitDiffGraph colours, **Vision** offers palettes for Typical, Protan, Deutan, Tritan or Astigmatic vision,
+  each checked for contrast.
+- A type's own lines are drawn only for the selected type and the types related to it; until then, only the lines
+  between boxes are drawn.
+
 **Comparing**
 
 - A comparison is drawn over its base's architecture, in place: choosing another comparison keeps the base drawn while
@@ -39,8 +53,8 @@ description: "What changed in each release of GitDiffGraph for Rider."
 
 - Every line runs in its own lane from end to end; lines into one type may join after their last bend.
 - Between two boxes there is one line per status, and lines of different statuses are never merged.
-- **Bundling** joins the changed and selected lines between two boxes on one lane, or splits them onto lanes of
-  their own, the default.
+- **Bundling** joins the changed and selected lines between two boxes on one lane (the default on the architecture)
+  or splits them onto lanes of their own (the default on a comparison). The choice is kept for each.
 - A line leaves its type or box where its route runs, so fewer lines bend or cross where they leave a box; where no
   route avoids a crossing, a line crosses rather than go a long way round.
 - Lines end in filled shapes: added a triangle, removed a square, modified a diamond, unchanged a triangle in its own
@@ -87,7 +101,8 @@ description: "What changed in each release of GitDiffGraph for Rider."
 - Picked types and boxes are highlighted together: each keeps the selection's border, and the chains of every picked
   type, and of every type in a picked box, stay lit.
 - The legend has its own minimize button; minimized, it keeps only its head, and the choice is remembered.
-- The legend names lines by their status alone.
+- On a comparison the legend names lines by their status alone; on the architecture it adds that a line points at
+  what is depended on.
 - Selecting a type, a dependency or files in the Commit view, or opening or closing the side pane, leaves the view
   where it is; it zoomed to the selection. **Fit** still fits the whole graph.
 
