@@ -3,7 +3,10 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
-## 2026.3.0
+## 2026.3.1
+
+2026.3.0 was tagged but never reached JetBrains Marketplace: its stable upload went to no channel. 2026.3.1 is that
+release, published.
 
 **The architecture of a revision**
 
