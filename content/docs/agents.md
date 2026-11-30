@@ -21,8 +21,8 @@ you.
 
 ### Open the graph
 
-The tools answer only while the GitDiffGraph window is open. With it closed, an agent's call is refused and nothing
-is analysed.
+The tools answer only while the GitDiffGraph window is open. The agent opens it with `gitdiffgraph_open_window`, or
+you open it yourself; while it is closed nothing is analysed, and every other tool answers by pointing at that one.
 
 ### Ask for a walk-through
 
@@ -35,13 +35,14 @@ graph, focuses the view on what it explains, and pins a note on each step.
 
 | Tool | What it does |
 |---|---|
+| `gitdiffgraph_open_window` | Opens the GitDiffGraph window, as your own action does |
 | `gitdiffgraph_get_graph` | Returns every changed type (name, namespace, kind, project, status, layer, files) and every dependency between them (kinds, status) |
 | `gitdiffgraph_get_view` | Returns what the window shows: the comparison, the selection, the search, the filters, the shown types and dependencies, the viewport |
 | `gitdiffgraph_focus` | Pans and zooms to fit the named types and dependencies |
 | `gitdiffgraph_reset_view` | Fits the whole graph |
 | `gitdiffgraph_pin_note_on_type` | Pins a note on a type |
 | `gitdiffgraph_pin_note_on_dependency` | Pins a note on a dependency |
-| `gitdiffgraph_list_notes` | Lists the notes of the shown comparison, each with whether it is stale |
+| `gitdiffgraph_list_notes` | Lists the notes of the shown comparison, each with whether it is outdated |
 | `gitdiffgraph_remove_note` | Removes one note |
 | `gitdiffgraph_clear_notes` | Removes every note of the shown comparison |
 
@@ -51,11 +52,13 @@ does not point at what you cannot see.
 ## Notes
 
 - Each note is a numbered badge on its type or dependency. The notes are listed, in order, in a panel beside the
-  graph, which can be collapsed so it never covers the graph.
-- Click a badge to find its note in the panel; click a note to move the view to what it is pinned on.
+  graph, shown or hidden by the **Notes** button in the header and widened by dragging its edge.
+- Each note is headed by what it is pinned on and opens to its text. Click a badge to open its notes; open a note to
+  move the view to what it is pinned on.
 - Notes are kept per comparison, in the project's `.idea/gitdiffgraph/notes/`. They survive closing Rider.
-- When an analysis draws a different graph, the notes are marked stale and listed greyed with the reason. A note on a
-  type the filters hide is listed with that reason too; no note is dropped.
+- A note turns outdated, as a pull request comment does, only when the code it is pinned on changes or leaves the
+  graph; a change elsewhere, or code that only moved, keeps it current. An outdated note is listed greyed, marked
+  Outdated, without a badge. A note on a type the filters hide is listed with that reason too; no note is dropped.
 
 ## Limits
 

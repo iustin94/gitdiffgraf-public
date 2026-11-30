@@ -24,7 +24,7 @@ layout: hextra-home
 {{< hextra/hero-subtitle >}}
   GitDiffGraph is a Rider plugin that works alongside the Git diff. The diff shows a change line by line. The graph
   shows how those lines relate: which types changed, in what order they build on each other, and how they connect
-  across projects. Built for agentic development: review what your AI agent changed, and let the agent walk you
+  across projects. It also draws the whole architecture of any revision. Built for agentic development: review what your AI agent changed, and let the agent walk you
   through it on the graph.
 {{< /hextra/hero-subtitle >}}
 </div>
@@ -82,7 +82,7 @@ layout: hextra-home
   {{< hextra/feature-card
     title="Notes beside the graph"
     icon="annotation"
-    subtitle="Numbered badges on the graph, the notes listed in a panel beside it. Kept per comparison, marked stale when the change moves on."
+    subtitle="Numbered badges on the graph, the notes listed in a panel beside it. Kept per comparison, outdated only when the code they are on changes."
   >}}
   {{< hextra/feature-card
     title="Only while you look"
@@ -94,21 +94,52 @@ layout: hextra-home
 
 <div class="home-section">
 
+## See the whole architecture
+
+</div>
+
+{{< hextra/feature-grid >}}
+  {{< hextra/feature-card
+    title="Any revision, whole"
+    icon="cube-transparent"
+    subtitle="Architecture draws every type and dependency of the solution at the last commit, a branch or any commit, with no change marked."
+  >}}
+  {{< hextra/feature-card
+    title="Zoom to open"
+    icon="zoom-in"
+    subtitle="Projects and namespaces start closed, one mark each, joined by one line per pair. Zooming into a box opens it, down to its types."
+  >}}
+  {{< hextra/feature-card
+    title="Colour by layer or project"
+    icon="color-swatch"
+    subtitle="Boxes and types take the colour of their architectural layer or of their project. Palettes for protan, deutan, tritan and astigmatic vision."
+  >}}
+  {{< hextra/feature-card
+    title="The change drawn over it"
+    icon="template"
+    subtitle="A comparison is drawn over its base's architecture, so every type keeps its place and the change stands out in colour."
+  >}}
+{{< /hextra/feature-grid >}}
+
+<div class="home-section">
+
 ## Features
 
 </div>
 
 <div class="feature-show" id="featureShow">
   <div class="feature-show-track">
-    <figure>{{< themed-picture src="images/features/01-structure.jpg" alt="The whole change drawn as a graph of its types, boxed by project" >}}<figcaption><h3>Explore how a change is structured</h3><p>A graph of the types added, removed and modified since a baseline, and of the dependencies between them. Each type sits to the right of the types it depends on.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/01-structure.jpg" alt="The whole change drawn as a graph of its types, boxed by project" >}}<figcaption><h3>Explore how a change is structured</h3><p>A graph of the types added, removed and modified since a baseline, and of the dependencies between them. Each type sits to the left of the types it depends on.</p></figcaption></figure>
     <figure>{{< themed-picture src="images/features/09-agent-notes.jpg" alt="The graph with an agent's numbered notes on its types and dependencies, and the notes panel beside it" >}}<figcaption><h3>Let your agent explain the change</h3><p>An AI agent connected to Rider's MCP server moves the view to the types it explains and pins numbered notes on them, listed beside the graph.</p></figcaption></figure>
     <figure>{{< themed-picture src="images/features/02-baseline.jpg" alt="The base and compare selectors in the header of the graph" >}}<figcaption><h3>Choose the baseline</h3><p>Compare the uncommitted changes with the last commit, a branch with the branch it left, or any two commits.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/03-grouping.jpg" alt="Types boxed by project and by namespace" >}}<figcaption><h3>Group by project and namespace</h3><p>Types are boxed by their project and namespace, so you see how the parts of the solution depend on each other and which ones a change spans.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/04-chain.jpg" alt="A selected type with its whole chain highlighted and arrows along the lines" >}}<figcaption><h3>Follow a connection end to end</h3><p>Select a type and its whole chain is highlighted: everything it depends on and everything that depends on it, however many steps away. Arrows along the lines show the direction.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/05-coupling.jpg" alt="Rider with a dependency selected in the graph and the lines that create it open in Rider's diff, before and after" >}}<figcaption><h3>Explore the coupling between two types</h3><p>Double-click a dependency to see its kinds (inherits, implements, holds, signature, creates, calls, uses) and the lines that create it.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/06-diff.jpg" alt="Rider with a type selected in the graph, its file selected in the Commit view and its diff open in the editor" >}}<figcaption><h3>Open the diff from the graph</h3><p>Double-click a type to open Rider's diff of its files. For uncommitted changes, the graph and Rider's Commit view follow each other's selection.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/07-search.jpg" alt="A search for Basket: the matching types stay lit and the rest dims" >}}<figcaption><h3>Search and filter</h3><p>Search types by name. Filter out test projects, unchanged types and kinds of dependency.</p></figcaption></figure>
-    <figure>{{< themed-picture src="images/features/08-staging.jpg" alt="Staged types drawn faded on the graph, the Stage and Unstage menu, and the legend" >}}<figcaption><h3>Stage from the graph</h3><p>Right-click a type to stage or unstage its files, or a dependency to stage the lines that create it. Staged ones are drawn faded, partly staged ones half faded.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/03-grouping.jpg" alt="Types boxed by project and by namespace" >}}<figcaption><h3>Group by project and namespace</h3><p>Types are boxed by their project and namespace, so you see how the parts of the solution depend on each other and which ones a change spans. A box opens as you zoom into it.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/10-architecture.jpg" alt="The Architecture graph of a whole solution: its projects as closed boxes in layers, one line between each pair, the legend and the minimap" >}}<figcaption><h3>See the whole architecture</h3><p>Architecture draws every project of the solution at the last commit, a branch or any commit, in layers: each project sits above the projects it depends on.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/11-open-boxes.jpg" alt="One project zoomed into and opened: its namespaces as closed boxes with the lines between them" >}}<figcaption><h3>Zoom in to open a project</h3><p>Projects and namespaces start closed. Zoom into one, or double-click it, and it opens to its namespaces, then to their types. The Level slider shows how deep the boxes are open.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/04-chain.jpg" alt="A selected type with its whole chain highlighted" >}}<figcaption><h3>Follow a connection end to end</h3><p>Select a type and its whole chain is highlighted: everything it depends on and everything that depends on it, however many steps away. The chain's lines are drawn wider and the rest recedes.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/05-coupling.jpg" alt="A dependency selected in the graph and the lines that create it open in the side pane" >}}<figcaption><h3>Explore the coupling between two types</h3><p>Double-click a dependency to see its kinds (inherits, implements, holds, signature, creates, calls, uses) and the lines that create it.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/06-diff.jpg" alt="A type selected in the graph and the diff of its file open in the side pane" >}}<figcaption><h3>Open the diff from the graph</h3><p>Double-click a type to open the diff of its files: in the side pane in the browser, in Rider's diff in Rider. For uncommitted changes, the graph and Rider's Commit view follow each other's selection.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/07-search.jpg" alt="A search for Basket: the matching types stay lit and the rest dims" >}}<figcaption><h3>Search and filter</h3><p>Search types by name. Filter by status, by kind of dependency, and leave out test projects.</p></figcaption></figure>
+    <figure>{{< themed-picture src="images/features/08-staging.jpg" alt="Staged types carrying their badge on the graph, the Stage and Unstage menu, and the legend" >}}<figcaption><h3>Stage from the graph</h3><p>Right-click a type to stage or unstage its files, or a dependency to stage the lines that create it. A staged one carries a filled badge, a partly staged one an outlined badge.</p></figcaption></figure>
   </div>
   <button class="feature-show-previous" type="button" aria-label="Previous feature">‹</button>
   <button class="feature-show-next" type="button" aria-label="Next feature">›</button>
@@ -122,15 +153,15 @@ layout: hextra-home
 
 1. **Open the graph**
 
-   The GitDiffGraph tool window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>) shows every type the change added (green), removed (red) or modified (amber), and the dependencies between them.
+   The GitDiffGraph tool window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>) shows every type the change added, removed or modified, each in its status colour, and the dependencies between them.
 
 2. **Choose what is compared**
 
-   It starts with the uncommitted changes since the last commit. The `base:` and `compare:` selectors in the graph's header take a branch, a tag or a commit.
+   It starts with the uncommitted changes since the last commit. The `base:` and `compare:` selectors in the graph's header take a branch, a tag or a commit. **Architecture** draws one whole revision instead.
 
 3. **Select a type**
 
-   Click it. Its whole chain is highlighted, in both directions, with arrows along the lines pointing at what is depended on. The rest dims.
+   Click it. Its whole chain is highlighted, in both directions, its lines drawn wider. The rest recedes. Zoom in to open the project and namespace boxes.
 
 4. **Open the diff**
 
@@ -138,7 +169,7 @@ layout: hextra-home
 
 5. **Stage from the graph**
 
-   Right-click a type or a dependency to stage or unstage it. Staged ones are drawn faded.
+   Right-click a type or a dependency to stage or unstage it. Staged ones carry a badge.
 
 6. **Let an agent explain it**
 
@@ -172,7 +203,7 @@ layout: hextra-home
   {{< hextra/feature-card
     title="MCP toolset"
     icon="puzzle"
-    subtitle="Nine tools in Rider's own MCP server: read the graph and the view, focus, fit, and pin, list and remove notes."
+    subtitle="Ten tools in Rider's own MCP server: open the window, read the graph and the view, focus, fit, and pin, list and remove notes."
     link="docs/agents"
   >}}
 {{< /hextra/feature-grid >}}

@@ -32,13 +32,14 @@ loads the solution and takes a moment; after that the graph follows your edits o
 
 ### Read the change
 
-Start at the left: those types depend on nothing else in the change. Click a type to highlight what it connects to, double-click it to open its diff, double-click an edge to see
-the lines that create that dependency.
+Start at the right: those types depend on nothing else in the change. Zoom into a project or namespace box to open
+it. Click a type to highlight what it connects to, double-click it to open its diff, double-click a line to see the
+lines that create that dependency.
 
 ### Stage what you reviewed
 
-Right-click a type or an edge → **Stage** / **Unstage**. Staged types and edges are drawn faded, partly staged ones
-half faded.
+Right-click a type or a line → **Stage** / **Unstage**. A staged type or line carries a filled badge, a partly staged
+one an outlined badge.
 
 ### Let an agent explain the change
 
@@ -48,7 +49,13 @@ graph. More in [Agents and MCP](../agents/).
 
 ### Cut the noise
 
-Find a type by name in the header. Under **Settings**: hide tests, hide unchanged neighbours, show changed edges only, pick edge kinds.
+Find a type by name in the header. Under **Settings**, Data: hide tests, pick the statuses and the kinds of dependency
+to draw.
+
+### See the whole solution
+
+**Architecture**, at the start of the header, draws every type and dependency of one revision. **Diff** returns to
+the change.
 
 {{% /steps %}}
 
