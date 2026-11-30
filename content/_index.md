@@ -16,12 +16,7 @@ layout: hextra-home
 </div>
 
 <div class="hero-video" id="heroVideo">
-  {{< themed-video video="browser" src="videos/gitdiffgraph-in-browser.mp4" poster="videos/gitdiffgraph-in-browser-poster.jpg" shown="true" label="The graph page in a browser: choose what to compare, select a type, open its diff, open the lines behind a dependency, search" >}}
-  {{< themed-video video="rider" src="videos/gitdiffgraph-in-rider.mp4" poster="videos/gitdiffgraph-in-rider-poster.jpg" shown="false" label="GitDiffGraph in Rider: choose what to compare, select a type, open its diff, open the lines behind a dependency, search" >}}
-  <div class="hero-video-choice" role="tablist" aria-label="Where the graph is shown">
-    <button type="button" role="tab" aria-selected="true" data-video="browser">In the browser</button>
-    <button type="button" role="tab" aria-selected="false" data-video="rider">In Rider</button>
-  </div>
+  {{< themed-video src="videos/gitdiffgraph-in-browser.mp4" poster="videos/gitdiffgraph-in-browser-poster.jpg" label="The graph page in a browser: choose what to compare, select a type, open its diff, open the lines behind a dependency, search" >}}
 </div>
 {{< page-script src="js/hero-videos.js" >}}
 
