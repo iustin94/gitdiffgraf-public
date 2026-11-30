@@ -40,8 +40,9 @@ weight: 3
 - Each project and each namespace is a box around its types; a namespace sits inside its parent namespace, or side by
   side under **Nesting**.
 - A project box is filled in a colour of its own, so it reads apart from the grey namespace boxes.
-- A box is drawn closed, one mark with its name, and opens as you zoom in. The **Level** slider shows how deep the
-  boxes are open, and dragging it opens more.
+- A box is drawn closed, one mark with its name, and opens as you zoom in, once the lines inside it are drawn wide
+  enough to read. The **Level** slider shows how deep the boxes are open; dragging it opens deeper boxes, each once you
+  are zoomed in far enough for its lines to read.
 - Between two boxes there is one line per status. Open the boxes and it splits into the lines between their types.
 - A box holding a change is drawn solid, so a change is found before any box is opened.
 - In **Architecture**, **Colour by** colours boxes and types by architectural layer or by project, and a type's own

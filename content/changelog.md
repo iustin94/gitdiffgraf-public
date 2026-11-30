@@ -10,8 +10,10 @@ description: "What changed in each release of GitDiffGraph for Rider."
 - The header's **Architecture** button draws every type and dependency of one revision, chosen in its revision
   picker, the last commit by default; **Diff** returns to the comparison. Each keeps its own settings.
 - Each project and namespace is drawn closed, one mark with its name, and opens as you zoom in: a box opens once it
-  fills the share of the view set under Settings, Display, Sensitivities, **Open a box when it fills**. The **Level**
-  slider shows how deep the boxes are open, and dragging it opens more.
+  fills the share of the view set under Settings, Display, Sensitivities, **Open a box when it fills**, and never
+  before the lines inside it are drawn wide enough to read. A double-click on a box zooms in that far. The **Level**
+  slider shows how deep the boxes are open; dragging it opens deeper boxes, each once you are zoomed in far enough for
+  its lines to read.
 - **Colour by** colours the boxes and types by the project's architectural layer (the default), by project, or not at
   all. A project no other project depends on reads "top" after its name.
 - With the GitDiffGraph colours, **Vision** offers palettes for Typical, Protan, Deutan, Tritan or Astigmatic vision,
@@ -27,8 +29,8 @@ description: "What changed in each release of GitDiffGraph for Rider."
   holding a change is drawn solid. A box keeps its cover until you zoom into it or click it.
 - Every changed line inside the boxes you open is drawn; a changed line leaving a closed box is carried by that box's
   line.
-- The page opens on the change, at the zoom where the changed types' names can be read, rather than always on the
-  whole graph.
+- The page opens on the change in view, at the zoom where its names can be read, rather than always on the whole
+  graph.
 
 **Boxes**
 
