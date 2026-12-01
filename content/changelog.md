@@ -3,6 +3,66 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.3
+
+**Colours made for colour-blind readers**
+
+The Colour by palettes of 2026.3.1 were not published palettes: a script had searched for them, and on most of their
+colours the page's text fell short of the 4.5:1 contrast WCAG asks of text. They are replaced by Paul Tol's colour
+schemes (SRON, *Colour Schemes*, issue 3.2), published and used for colour-blind readers, taken as he gives them.
+
+- Settings, Display, **Palette** replaces **Vision**. It offers **Paul Tol light**, the default, and **Paul Tol
+  pale**. Each scheme is made to be told apart in normal and colour-blind vision alike, so one palette serves every
+  reader and the Protan, Deutan, Tritan and Astigmatism palettes are retired.
+
+  {{< themed-picture src="images/features/12-tol-light.jpg" alt="The architecture of eShopOnWeb coloured by project in Paul Tol light" >}}
+
+  {{< themed-picture src="images/features/13-tol-pale.jpg" alt="The same architecture in Paul Tol pale" >}}
+
+- **Colour by layer** steps through Tol's iridescent scheme: the bottom layer takes the colour nearest the page, the
+  top layer the one furthest from it.
+- The same Paul Tol light graph as protanopic, deuteranopic and tritanopic readers see it (Machado 2009 simulation):
+  every project keeps a colour of its own.
+
+  {{< themed-picture src="images/features/14-seen-protan.jpg" alt="Paul Tol light as a protanopic reader sees it" >}}
+
+  {{< themed-picture src="images/features/15-seen-deutan.jpg" alt="Paul Tol light as a deuteranopic reader sees it" >}}
+
+  {{< themed-picture src="images/features/16-seen-tritan.jpg" alt="Paul Tol light as a tritanopic reader sees it" >}}
+
+**Names you can read**
+
+- Text keeps one colour: the fills are chosen to read under it, never the text recoloured per fill. Names on coloured
+  boxes are dark in both themes, as Tol designs his schemes, and read at 4.5:1 or more on every colour.
+- A coloured box is outlined in the page's text colour, so it stands apart from the page however light its fill.
+- Every name in the graph, of a type, a box or a closed box, is drawn bold.
+- With **IDE theme** colours, Settings warns when your theme draws names under 4.5:1 on a Colour by colour, and
+  offers the GitDiffGraph colours, made to read on all of them.
+
+**Fixes**
+
+- An open project box, and its mark on the minimap, take their Colour by colour instead of the plain project colour.
+
+## 2026.3.2
+
+**Boxes and types**
+
+- A type is sized by the weight of its changes: the more lines it changes, the larger it is drawn, and a box is sized
+  by the changes beneath it. Types of one weight are drawn at one width and one height.
+- A type's name is cut into lines at the words of its naming convention, so long names wrap where they read.
+- A box fits its contents: a box of boxes is given the room its children take, so nested boxes no longer shrink at
+  every level, and a closed box grows only as far as the line heads landing on it need.
+- Every item of an open box can be named: a box opens once it fills its share of the view, the names of everything
+  in it read, and its lines read. A double-click on a box zooms to where it opens, with every name inside it shown.
+- The halo behind names is half as thick.
+
+**Fixes**
+
+- A single type among boxes is drawn in its own box.
+- A selected box keeps the lines its covered types carry.
+- A line no longer repeats the step or port it lands on at a box border, which stopped the drawing of some openings.
+- The analysis worker is launched through the host that runs the analyser.
+
 ## 2026.3.1
 
 2026.3.0 was tagged but never reached JetBrains Marketplace: its stable upload went to no channel. 2026.3.1 is that
