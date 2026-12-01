@@ -45,8 +45,29 @@ weight: 3
   are zoomed in far enough for its lines to read.
 - Between two boxes there is one line per status. Open the boxes and it splits into the lines between their types.
 - A box holding a change is drawn solid, so a change is found before any box is opened.
-- In **Architecture**, **Colour by** colours boxes and types by architectural layer or by project, and a type's own
-  lines are drawn when you select it.
+- In **Architecture**, a type's own lines are drawn when you select it.
+
+**Colours**
+
+- In **Architecture**, **Colour by** fills boxes and types by architectural layer or by project.
+- Settings, Display, **Palette** chooses between two of Paul Tol's published colour schemes, both made to be told
+  apart in normal and colour-blind vision: **Paul Tol light**, the default, and **Paul Tol pale**, softer and less
+  distinct. Colour by layer steps through his iridescent scheme.
+
+  {{< themed-picture src="images/features/12-tol-light.jpg" alt="The architecture of eShopOnWeb coloured by project in Paul Tol light" >}}
+
+- One palette serves every reader: the pictures below are Paul Tol light as protanopic, deuteranopic and tritanopic
+  readers see it (Machado 2009 simulation).
+
+  {{< themed-picture src="images/features/14-seen-protan.jpg" alt="Paul Tol light as a protanopic reader sees it" >}}
+
+  {{< themed-picture src="images/features/15-seen-deutan.jpg" alt="Paul Tol light as a deuteranopic reader sees it" >}}
+
+  {{< themed-picture src="images/features/16-seen-tritan.jpg" alt="Paul Tol light as a tritanopic reader sees it" >}}
+
+- Names keep one colour and read at 4.5:1 or more on every fill; each coloured box is outlined in the text colour.
+- **Colours** chooses the IDE theme or the GitDiffGraph colours. Under the IDE theme, Settings warns when your theme's
+  names read under 4.5:1 on a Colour by colour.
 
 **Reviewing**
 
@@ -95,8 +116,8 @@ weight: 3
   the layout's direction.
 - **Display**: the line style, routing and bundling; text size, type size and line width; how much of the view a box
   fills before it opens; and how the kinds of type are told apart.
-- **Colours**: your Rider theme's own colours, or the GitDiffGraph palette with a **Vision** choice for protan,
-  deutan, tritan and astigmatic vision.
+- **Colours**: your Rider theme's own colours, or the GitDiffGraph colours with a **Palette** choice between Paul Tol
+  light and Paul Tol pale.
 
 **In Rider**
 
