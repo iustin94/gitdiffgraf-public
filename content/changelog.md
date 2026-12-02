@@ -3,6 +3,14 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.4
+
+**Fixes**
+
+- The graph draws again for a solution whose arrangement an earlier version kept. 2026.3.3 refused that arrangement
+  and showed "The kept places cannot be read" instead of the graph. The types and boxes you moved yourself keep their
+  places; the rest is laid out anew.
+
 ## 2026.3.3
 
 **Colours made for colour-blind readers**
