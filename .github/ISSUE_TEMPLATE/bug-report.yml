@@ -1,0 +1,31 @@
+name: Bug report
+description: Something GitDiffGraph drew or did is wrong, or it failed.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The logs say what GitDiffGraph did before it went wrong. Attach them below.
+        - In the IDE: **Help → Collect GitDiffGraph Logs** writes one `.zip` and shows it in your file manager.
+        - From the command line: `diffgraph logs-folder -C <your repository>` prints the folder holding one log file per run.
+
+        The logs name your repository's paths, projects, namespaces and types. Read them before you attach them.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Drag the `.zip` from Help → Collect GitDiffGraph Logs here, or the log file of the run that went wrong.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The GitDiffGraph plugin and the IDE, if the logs archive could not be made.
+      placeholder: GitDiffGraph 2026.3.5, Rider 2026.3
