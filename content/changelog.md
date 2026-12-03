@@ -3,6 +3,41 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.5
+
+**Reading the graph**
+
+- Every dependency is drawn by default, calls and mentions in method bodies included, so lines no longer go missing
+  between types that only call each other. `diffgraph --edges structural` leaves them out.
+- A hovered type, box or line is drawn magnified, as under a lens: its name reaches a readable size, and a line is
+  drawn twice as wide.
+- A name too small to read at the zoom is drawn at its size instead of hidden.
+- Boxes are spaced from the size of the names in them, so types no longer stand in wide empty padding.
+- A double-click on a box fits it to the view, and the box stays open as you zoom out.
+- A box inside another is bordered at 3:1 or more against both its own fill and its parent's, so nested boxes read as
+  areas inside their parent.
+- A project's label is its name alone: the " · top" marking and its legend row are gone.
+
+**While the analysis runs**
+
+- The tool window shows its top bar and revision pickers as soon as it opens. While an analysis runs, only the canvas
+  carries the indicator.
+- The indicator reads the step underway and its count, for example "Analysing the changes — building the graph: 120 of
+  540 documents".
+- The tool window icon is grey, like the IDE's other tool windows, at the New UI's sizes.
+
+**Logs for bug reports**
+
+- **Help, Collect GitDiffGraph Logs** writes one zip of the open repository's analyser logs, GitDiffGraph's lines from
+  the IDE's log and the versions of the plugin, the IDE and the system, then shows it in your file manager. Nothing is
+  sent: read it, then attach it to your bug report.
+- Every analyser run writes a log file, each line with its time and a failure with its full trace. The last 20 runs of
+  a repository are kept; `diffgraph logs-folder` prints where.
+
+**Fixes**
+
+- `diffgraph browse` no longer fails with "Address already in use" when another program takes its port as it starts.
+
 ## 2026.3.4
 
 **Fixes**
