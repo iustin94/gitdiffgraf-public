@@ -135,7 +135,7 @@ weight: 3
 
 - Right-click a type or a dependency → **Stage** / **Unstage**.
 - Staging shows for the uncommitted changes since the last commit.
-- A staged type or dependency carries a filled badge, a partly staged one an outlined badge, an unstaged one none.
+- A staged type or dependency carries a filled badge, a partly staged one an outlined badge, an unstaged one none, a conflicted one a cross.
 
 **Agents**
 

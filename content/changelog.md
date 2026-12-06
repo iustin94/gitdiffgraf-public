@@ -54,6 +54,8 @@ Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin
   when the IDE that started it is gone.
 - A `dotnet restore` that never ends is stopped after 30 minutes and named, instead of leaving the analysis waiting.
 - A `dotnet restore` under .NET SDK 11 no longer hangs the analysis.
+- A conflicted type or dependency carries a cross, where it carried a filled badge that read as staged.
+- Hiding the GitDiffGraph window ends its page and its analysis; showing it again brings them back.
 
 ## 2026.3.5
 
