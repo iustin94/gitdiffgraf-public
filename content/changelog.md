@@ -57,6 +57,8 @@ Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin
 - A conflicted type or dependency carries a cross, where it carried a filled badge that read as staged.
 - Hiding the GitDiffGraph window ends its page and its analysis; showing it again brings them back.
 - `diffgraph browse` stops on SIGTERM, as it does on Ctrl-C.
+- The analyser's answers are read on a thread of the plugin's own, so an analysis no longer waits out its time limit
+  while the IDE's shared threads are busy.
 
 ## 2026.3.5
 
