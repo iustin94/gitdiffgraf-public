@@ -3,6 +3,58 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.6
+
+Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin of that version.
+
+**Pull request mode**
+
+- A third mode stands beside Architecture and Diff: **Pull request**. Pick an open pull request of the repository's
+  GitHub remote, and the graph draws what it changes, from where it left its base to its head.
+- Review threads sit on the graph. A type carries a badge with the number of its open threads, and the threads are
+  listed beside the code with their author and replies. Opening a thread focuses the graph on its type.
+- GitHub decides a thread's state: a resolved or an outdated thread is listed closed and named so, an outdated one with
+  the lines it was written on. A thread on a file with no type on the graph is listed as "Not on the graph".
+- A panel on the left reads the pull request: its description, drawn from its Markdown, its reviewers with each one's
+  latest review, and its conversation by time. The top bar names its state, its review decision and whether it is
+  ready to merge.
+- A link to a file in the description opens the file in the editor and focuses the graph on the type at its lines.
+- The pull request's commits are listed, each with the reviews made on it. **Since your last review** focuses the
+  graph on what the later commits changed.
+- A changed type tells in its tip whether you have viewed its files on GitHub, and the pull request counts how many
+  changed types are viewed.
+- The annotations of the pull request's checks are listed after the threads, failures first, each on its lines.
+- Notes work on a pull request: write one on a type, a dependency, a file or the lines you pick in the code pane. Notes
+  are kept per pull request. A note on lines follows its lines when the pull request is pushed to, and is listed as
+  outdated once those lines change. An agent writes them through the same MCP tools.
+- GitDiffGraph only reads from GitHub. The pull request, each conversation entry and each thread comment carry a link
+  to GitHub, where you reply, resolve, review and merge.
+- With several GitHub accounts signed in to the remote's server, the project's default account is used; with no default
+  among them, the panel asks which account reads the repository.
+- When GitHub refuses the repository, the panel says why and offers the remedy: signing in again, or opening the page
+  where an organization grants the JetBrains app its access.
+- `diffgraph browse` offers the mode too, reading GitHub through `gh`.
+
+**While the analysis runs**
+
+- On a solution analysed for the first time, the canvas shows the solution's shape within seconds: its projects,
+  namespaces and types, the changed types in their colours. The lines are drawn when the analysis ends.
+- The indicator is a loading bar with what is being read beneath it, how far it is and how long is left, for example
+  "Reading the code before the change (1 of 2): 1240 of 5432 files, about 40 s left".
+
+**Faster**
+
+- A change compared against a base already analysed reads that base from the cache: on a solution of 36 projects, a
+  second branch against the same main draws in 56 s where it took 90 s.
+- Every comparison compares and draws its base faster, about 3 s less on that solution.
+
+**Fixes**
+
+- The analyser leaves no process behind: the build workers `dotnet restore` starts end with it, and the analyser ends
+  when the IDE that started it is gone.
+- A `dotnet restore` that never ends is stopped after 30 minutes and named, instead of leaving the analysis waiting.
+- A `dotnet restore` under .NET SDK 11 no longer hangs the analysis.
+
 ## 2026.3.5
 
 **Reading the graph**
