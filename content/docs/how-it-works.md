@@ -4,10 +4,12 @@ description: "How GitDiffGraph reads both sides of a change with Roslyn, compare
 weight: 2
 ---
 
-Each side of the change is checked out into a temporary worktree, the solution is restored and loaded by Roslyn, and a
-symbol graph is built per side: the types in the repository and the dependencies between them. The two graphs are
-compared and the difference is drawn. A side's graph is cached by content, so an unchanged working tree is read from
-the cache. Only the projects holding changed files are compiled.
+Each side of the change is restored and loaded by Roslyn, a commit from a temporary worktree and the working tree
+where it is, and a symbol graph is built per side: the types in the repository and the dependencies between them. The
+two graphs are compared and the difference is drawn over the base's architecture. A side's graph is cached by its
+content, so a side already read loads from the cache; on the changed side only the projects holding changed files are
+compiled. While the analysis runs, the types are drawn first from the code's syntax, and the lines follow once it
+ends.
 
 ## Screenshots
 

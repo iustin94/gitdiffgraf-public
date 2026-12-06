@@ -21,7 +21,7 @@ The longer story, with the research behind it, is in [Why GitDiffGraph](/blog/wh
 | Part | Built with |
 |---|---|
 | The analyser | C#, Roslyn, `MSBuildWorkspace`, Git worktrees |
-| The graph page | JavaScript, D3, ELK |
+| The graph page | JavaScript, D3; its layout in C#, compiled to WebAssembly |
 | The Rider plugin | Kotlin, the IntelliJ Platform, git4idea |
 
 The design decisions behind each part are written up in the [build notes](/blog).
