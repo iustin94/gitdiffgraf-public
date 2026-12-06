@@ -8,7 +8,8 @@ weight: 3
 
 - **Diff** draws a change: the types it added, removed and modified, and the dependencies between them.
 - **Architecture** draws one whole revision: every type and dependency of the solution, with no change marked.
-- Two buttons at the start of the graph's header switch between them. Each keeps its own settings.
+- **Pull request** draws the Diff graph of an open pull request, with its review on it (Pull requests, below).
+- Three buttons at the start of the graph's header switch between them. Each keeps its own settings.
 
 **Choosing what is compared**
 
@@ -81,6 +82,46 @@ weight: 3
 - A legend in the corner explains the nodes, the lines, the selection and the staging; it can be minimized.
 - Select files in the Commit view to highlight their types in the graph.
 - Hover a type for its namespace, status, files and stage; hover a line for its kinds, status and stage.
+
+**Pull requests**
+
+- **Pull request** lists the open pull requests of the repository's GitHub remote. Pick one and the graph draws what
+  it changes, from where it left its base to its head.
+
+  {{< themed-picture src="images/features/17-pull-request.jpg" alt="A pull request on the graph: its description, reviewers and conversation on the left, its commits beside them, its review threads on the right" >}}
+
+- A panel reads the pull request: its description, its reviewers with each one's latest review and its conversation
+  by time. The header names its state, its review decision and whether it is ready to merge.
+- Review threads sit on the graph. A type, or a dependency, carries a badge with the number of its open threads;
+  opening a thread focuses the graph on what it was written on.
+
+  {{< themed-picture src="images/features/18-review-thread.jpg" alt="A review thread opened beside the graph, focused on the type it was written on, which carries the thread's badge" >}}
+
+  {{< themed-picture src="images/features/19-thread-on-a-dependency.jpg" alt="A review thread on a dependency: the line between its two types carries the thread's badge" >}}
+
+- A resolved or an outdated thread is listed closed and named so. A thread on a file with no type on the graph is
+  listed as "Not on the graph".
+- The commits are listed with the reviews made on each. Click one to select what it changed.
+
+  {{< themed-picture src="images/features/20-commit-by-commit.jpg" alt="A commit of the pull request chosen: its changed types and dependencies listed under it and selected on the graph" >}}
+
+- **Since your last review** selects what the commits after your latest review changed.
+
+  {{< themed-picture src="images/features/21-since-your-last-review.jpg" alt="Since your last review chosen in the commits: the types changed after the reviewer's latest review selected on the graph" >}}
+
+- A changed type tells in its tip whether you viewed its files on GitHub. The annotations of the checks are listed
+  after the threads, failures first.
+- Notes work on a pull request, kept per pull request, and are never sent to GitHub.
+- GitDiffGraph only reads from GitHub: every entry links to the place on GitHub where you reply, resolve, review
+  and merge.
+
+**While the analysis runs**
+
+- On a solution analysed for the first time, the canvas shows the solution's shape within seconds: projects,
+  namespaces and types, the changed types in their colours. The lines are drawn when the analysis ends.
+- A loading bar tells what is being read, how far it is and how long is left.
+
+  {{< themed-picture src="images/features/22-analysis-progress.jpg" alt="The loading bar over the canvas: reading the code after the change, 212 of 361 files, about 10 s left" >}}
 
 **Staging**
 
