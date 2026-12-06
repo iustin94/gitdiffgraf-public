@@ -56,6 +56,7 @@ Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin
 - A `dotnet restore` under .NET SDK 11 no longer hangs the analysis.
 - A conflicted type or dependency carries a cross, where it carried a filled badge that read as staged.
 - Hiding the GitDiffGraph window ends its page and its analysis; showing it again brings them back.
+- `diffgraph browse` stops on SIGTERM, as it does on Ctrl-C.
 
 ## 2026.3.5
 
