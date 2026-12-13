@@ -48,6 +48,18 @@ Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin
   second branch against the same main draws in 56 s where it took 90 s.
 - Every comparison compares and draws its base faster, about 3 s less on that solution.
 
+**Boxes**
+
+- Every box carries a **+** / **−** button at its top-right. **+** opens a closed box and **−** closes an open one, and
+  the box keeps that state at every zoom: zooming out no longer closes a box you opened.
+- A box you opened or closed this way offers **Let the zoom open and close this box** in its right-click menu, which
+  gives it back to the zoom.
+- Beside it, a button shows the box alone in the view, as a double-click on it does.
+- A closed box shows how many types it holds and the outlines of the boxes inside it, so the overview tells what each
+  box contains before you open it.
+- On an open box the buttons shrink with the box as you zoom out, instead of disappearing.
+- The whereabouts at the top of the graph start with **Whole graph**, which shows the whole graph again.
+
 **Fixes**
 
 - The analyser leaves no process behind: the build workers `dotnet restore` starts end with it, and the analyser ends
