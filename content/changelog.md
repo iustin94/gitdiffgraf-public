@@ -3,6 +3,13 @@ title: "Changelog"
 description: "What changed in each release of GitDiffGraph for Rider."
 ---
 
+## 2026.3.7
+
+**Fixes**
+
+- The plugin is listed on JetBrains Marketplace for Rider only again. 2026.3.6 was listed for every JetBrains IDE,
+  though it is made for Rider.
+
 ## 2026.3.6
 
 Needs Rider 2026.3: the pull request mode reads GitHub through the GitHub plugin of that version.
